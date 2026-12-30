@@ -33,6 +33,11 @@ EOF
 }
 
 DEVICE=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+
+if [ -f "$DEVICE/.publish-artifact" ]; then
+  exec "$DEVICE/scripts/publish-artifact.sh"
+fi
+
 OS_RAW=""
 UNIXNU_ARG="${UNIXNU_ROOT:-}"
 PAGE_SIZE_RAW=""
